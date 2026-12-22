@@ -105,6 +105,18 @@ h1{font:600 clamp(34px,6vw,64px)/1.08 var(--serif);letter-spacing:-.01em;margin:
   .pintu.muncul:nth-child(2){animation-delay:.08s}
   @keyframes muncul{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
+/* Poles 22 Des: seluruh kartu usaha bisa diketuk (tautan direntangkan), kartu terangkat sedikit; kontak jadi kotak ketuk yang jelas */
+.pintu{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease}
+.pintu.muncul{animation-fill-mode:backwards} /* supaya animasi muncul tidak mengunci transform (kartu bisa terangkat) */
+.pintu .tombol::after{content:"";position:absolute;inset:0;border-radius:22px}
+.pintu .tombol:hover,.pintu .tombol:active{transform:none}
+.pintu:has(.tombol:hover){transform:translateY(-3px);box-shadow:0 14px 30px rgba(31,27,23,.18)}
+.pintu:has(.tombol:active){transform:translateY(0)}
+.pintu .tombol:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.kontak{gap:10px}
+.kontak a{padding:0 16px;border:1.5px solid var(--garis);border-radius:999px;text-decoration:none;background:var(--kertas2);transition:border-color .2s ease,transform .2s ease}
+.kontak a:hover{border-color:var(--emas);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.pintu,.kontak a{transition:none}.pintu:has(.tombol:hover),.kontak a:hover{transform:none}}
 </style>
 </head>
 <body>
